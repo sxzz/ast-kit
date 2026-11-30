@@ -23,5 +23,12 @@ describe('utils', () => {
     expect(escapeKey('0o0')).toBe('"0o0"')
     expect(escapeKey('\t')).toBe(String.raw`"\t"`)
     expect(escapeKey('1a')).toBe('"1a"')
+
+    expect(escapeKey('-1')).toBe('"-1"')
+    expect(escapeKey('-1.5')).toBe('"-1.5"')
+    expect(escapeKey('[id]')).toBe('"[id]"')
+    expect(escapeKey('a,b')).toBe('"a,b"')
+    expect(escapeKey(' a ')).toBe('" a "')
+    expect(escapeKey(String.raw`\u0061`)).toBe(String.raw`"\\u0061"`)
   })
 })

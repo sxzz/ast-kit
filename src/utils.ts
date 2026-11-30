@@ -36,11 +36,20 @@ export function unwrapTSNode(node: t.Node): t.Node {
  * @returns The escaped key.
  */
 export function escapeKey(rawKey: string): string {
-  if (String(+rawKey) === rawKey) return rawKey
+  if (String(+rawKey) === rawKey && !rawKey.startsWith('-')) return rawKey
   try {
     const node = parseExpression(`({${rawKey}: 1})`) as t.ObjectExpression
-    if ((node.properties[0] as t.ObjectProperty).key.type === 'Identifier')
-      return rawKey
+    if (node.properties.length === 1) {
+      const prop = node.properties[0] as t.ObjectProperty
+      if (
+        prop.type === 'ObjectProperty' &&
+        !prop.computed &&
+        !prop.shorthand &&
+        prop.key.type === 'Identifier' &&
+        prop.key.name === rawKey
+      )
+        return rawKey
+    }
   } catch {}
   return JSON.stringify(rawKey)
 }
