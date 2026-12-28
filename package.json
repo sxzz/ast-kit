@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@babel/types": "^8.1.0",
-    "@sxzz/eslint-config": "^8.9.2",
+    "@sxzz/eslint-config": "^9.0.0",
     "@sxzz/prettier-config": "^2.3.3",
     "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "^5.1.0",
